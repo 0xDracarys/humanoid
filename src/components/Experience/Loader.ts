@@ -89,7 +89,11 @@ export default class Loader {
         .then(() => {
           resolve(null)
         })
-        .catch(console.log)
+        .catch((err) => {
+          // A blocked webfont must not hang the loader forever.
+          console.log(err)
+          resolve(null)
+        })
     })
   }
 
