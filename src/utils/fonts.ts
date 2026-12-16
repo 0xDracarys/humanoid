@@ -9,7 +9,12 @@ export const fontLoader = () => {
       },
       active: () => {
         resolve(null)
-      }
+      },
+      // Never hang the loader if the webfont is blocked or offline.
+      inactive: () => {
+        resolve(null)
+      },
+      timeout: 3000
     })
   })
 }
