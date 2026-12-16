@@ -141,6 +141,9 @@ export default class Portfolio {
     //   }
     // ]
 
+    // Project reels are not bundled; keep an empty list so setItems() is a no-op instead of crashing on undefined.
+    this.projects = []
+
     this.debug = this.experience.debug
 
     if (this.debug.active) {
